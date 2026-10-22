@@ -5,3 +5,4 @@ Pages for people who work on the Open Settlers code: the architecture, the build
 - [ADR summaries](ADR-summaries)
 - [Roadmap](Roadmap)
 - [Build and setup](Build-and-setup)
+- [Changelog](Changelog)
