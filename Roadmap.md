@@ -12,16 +12,17 @@ starting from the smallest playable loop: a castle, a road with flags, carriers,
 milestone ends in a mode that a person can run and check by hand. The transport network carries real
 load from the first playable milestone, so faults between systems surface early.
 
-The engine reproduces the rules of the original program, each with its address as evidence. It does not
-prove that its game state equals the original's tick for tick. Only the random generator and the map
-generator are checked bit for bit, so a map seed gives the same map as in the original. The engine does
-not load save games of the DOS original and has its own save format.
+The engine reproduces the rules of the original program, each with its address as evidence. The program
+is `Siedler1.exe` of The Settlers History Edition. It does not prove that its game state equals the
+original's tick for tick. Only the random generator and the map generator are checked bit for bit, so a
+map seed gives the same map as in the original. The engine does not load the save games of either
+release of the original and has its own save format.
 
 ## Milestones to the free-play release
 
 | Milestone | Goal |
 | --- | --- |
-| M0 Analysis access | Make the 32-bit game code of the original program analyzable. |
+| M0 Analysis access | Make the game code of `Siedler1.exe` analyzable and record where it lies. |
 | M1 Assets | Read the data files of an install through the engine's own readers. |
 | M2 Map | Generate the map of a seed and show its terrain. |
 | M3 First loop | Run the smallest playable loop on the fixed-tick simulation. |
@@ -49,4 +50,5 @@ milestones it depends on, and the parts of the original program it investigates.
 progress status and no dates. The pull requests and the issue tracker show the progress of each
 milestone.
 
-The reasons behind the order are on the page [ADR summaries](ADR-summaries), under ADR 0002 and ADR 0003.
+The reasons behind the order are on the page [ADR summaries](ADR-summaries), under ADR 0002, ADR 0003,
+and ADR 0004.
