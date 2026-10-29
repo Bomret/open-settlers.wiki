@@ -1,4 +1,3 @@
-
 # Roadmap
 
 Open Settlers grows in milestones. The first goal is the **free-play release**: a free game against the
