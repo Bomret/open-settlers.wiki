@@ -28,4 +28,6 @@ The asset browser shows the asset kinds, the assets of each kind, and a preview 
 godot-mono --path . -- --game <install>
 ```
 
+A programming error in the browser does not close it. When the browser fails while it selects a kind or an asset, or while it draws a preview, it shows `<file or kind>: crashed: <Type>: <message>` in the preview pane and keeps the lists usable. A crash while the window opens shows that text in place of the window. Each crash also goes to stderr as `asset browser crashed`. A crash is a bug in the engine. A corrupt file is shown as a failure of that file, not as a crash.
+
 Neither mode changes the install. `godot-mono` is the binary of the Homebrew cask `godot-mono`, the Godot 4.7 .NET build.
