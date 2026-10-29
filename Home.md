@@ -6,6 +6,6 @@ The source code and the in-repository documentation are at [codeberg.org/bomret/
 
 ## Pages
 
-- [Players](Players)
-- [Modders](Modders)
-- [Developers](Developers)
+- [Players](https://codeberg.org/bomret/open-settlers/wiki/Players): getting started with your own install, and what does not work yet
+- [Modders](https://codeberg.org/bomret/open-settlers/wiki/Modders): the game file formats and how the engine loads assets
+- [Developers](https://codeberg.org/bomret/open-settlers/wiki/Developers): the roadmap, the build, and the changelog
