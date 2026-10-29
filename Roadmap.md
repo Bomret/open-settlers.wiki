@@ -50,5 +50,4 @@ milestones it depends on, and the parts of the original program it investigates.
 progress status and no dates. The pull requests and the issue tracker show the progress of each
 milestone.
 
-The reasons behind the order are on the page [ADR summaries](ADR-summaries), under ADR 0002, ADR 0003,
-and ADR 0004.
+The reasons behind the order are in ADR 0002, ADR 0003, and ADR 0004 under `docs/adr/` in [the repository](https://codeberg.org/bomret/open-settlers/src/branch/main/docs/adr).
