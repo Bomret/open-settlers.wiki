@@ -4,6 +4,6 @@ Pages for people who play Die Siedler on Open Settlers: how to get started with 
 
 ## Pages
 
-- [Getting started](https://codeberg.org/bomret/open-settlers/wiki/Getting-started): get the install and run the asset check and the asset browser
+- [Getting started](https://github.com/Bomret/open-settlers/wiki/Getting-started): get the install and run the asset check and the asset browser
 
 No pages yet. They arrive with the M1 release.

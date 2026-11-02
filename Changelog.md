@@ -1,6 +1,6 @@
 # Changelog
 
-What each milestone added, newest last. The milestones are listed on the [Roadmap](https://codeberg.org/bomret/open-settlers/wiki/Roadmap).
+What each milestone added, newest last. The milestones are listed on the [Roadmap](https://github.com/Bomret/open-settlers/wiki/Roadmap).
 
 ## M0 Analysis access
 

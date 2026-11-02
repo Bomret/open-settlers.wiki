@@ -43,10 +43,10 @@ The roadmap defers the two-player split-screen mode and gives it no milestone.
 ## Where the plan lives
 
 The full milestone plan lives in the repository, in
-[`docs/roadmap.md`](https://codeberg.org/bomret/open-settlers/src/branch/main/docs/roadmap.md). Each
+[`docs/roadmap.md`](https://github.com/Bomret/open-settlers/blob/main/docs/roadmap.md). Each
 milestone there states its goal, the mode a person can run at its end, the check that marks it done, the
 milestones it depends on, and the parts of the original program it investigates. The roadmap carries no
 progress status and no dates. The pull requests and the issue tracker show the progress of each
 milestone.
 
-The reasons behind the order are in ADR 0002, ADR 0003, and ADR 0004 under `docs/adr/` in [the repository](https://codeberg.org/bomret/open-settlers/src/branch/main/docs/adr).
+The reasons behind the order are in ADR 0002, ADR 0003, and ADR 0004 under `docs/adr/` in [the repository](https://github.com/Bomret/open-settlers/tree/main/docs/adr).
