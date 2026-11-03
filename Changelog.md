@@ -20,3 +20,7 @@ height, terrain, objects, and resources. The map view needs an install, as the a
 ## Game view play runs
 
 A play script runs on the game view as it runs on the map view: start Godot under Movie Maker with `--game-view --play <script>`. Two steps click without screen pixels. `click-tile <column> <row>` clicks a map tile where it shows on screen, and `button <name>` clicks a game-view button by its label. A `dump` in the game view also writes the tick count and the castle's log count, and `expect` checks both. This lets a script reproduce a game situation, such as building a road and a woodcutter's hut, and check what the game did. The README's "Run a play script" lists every step.
+
+## First loop
+
+The game view (`--game-view`) runs a game on the shown map at the original's normal speed. The player draws roads between flags and takes flags, roads, and buildings down. A carrier walks from the castle to each new road and moves goods between flags. A woodcutter walks to a finished hut, cuts a tree, and carries the log home to the castle. The view shows the tick count and the castle's log count. Each rule follows the original program's code, and a rule the program does not confirm is marked inferred or a stand-in in `docs/rules/`.
