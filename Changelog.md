@@ -16,3 +16,7 @@ What each milestone added, newest last. The milestones are listed on the [Roadma
 offers the three sizes. Enter applies a valid seed, an invalid seed shows its reason and keeps the last map, and the arrow
 keys or a mouse drag move the view, which wraps at the edges. The map generator reproduces the original's passes for
 height, terrain, objects, and resources. The map view needs an install, as the asset check and the asset browser do.
+
+## Game view play runs
+
+A play script runs on the game view as it runs on the map view: start Godot under Movie Maker with `--game-view --play <script>`. Two steps click without screen pixels. `click-tile <column> <row>` clicks a map tile where it shows on screen, and `button <name>` clicks a game-view button by its label. A `dump` in the game view also writes the tick count and the castle's log count, and `expect` checks both. This lets a script reproduce a game situation, such as building a road and a woodcutter's hut, and check what the game did. The README's "Run a play script" lists every step.
