@@ -24,3 +24,7 @@ A play script runs on the game view as it runs on the map view: start Godot unde
 ## First loop
 
 The game view (`--game-view`) runs a game on the shown map at the original's normal speed. The player draws roads between flags and takes flags, roads, and buildings down. A carrier walks from the castle to each new road and moves goods between flags. A woodcutter walks to a finished hut, cuts a tree, and carries the log home to the castle. The view shows the tick count and the castle's log count. Each rule follows the original program's code, and a rule the program does not confirm is marked inferred or a stand-in in `docs/rules/`.
+
+## Settlers drawn with their bodies
+
+In the game view the carrier and the woodcutter walk as whole figures, with the body in the player's colour. Each figure 1850 + i takes its colour overlay from entry 2500 + i. Its second figure (a head, a tool) moves by the figure's header bytes 0 and 1. A settler draws its figure, then its overlay, then its second figure. The original program's routine `0x406610` confirms all three rules.
