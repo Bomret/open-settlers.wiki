@@ -28,3 +28,7 @@ The game view (`--game-view`) runs a game on the shown map at the original's nor
 ## Settlers drawn with their bodies
 
 In the game view the carrier and the woodcutter walk as whole figures, with the body in the player's colour. Each figure 1850 + i takes its colour overlay from entry 2500 + i. Its second figure (a head, a tool) moves by the figure's header bytes 0 and 1. A settler draws its figure, then its overlay, then its second figure. The original program's routine `0x406610` confirms all three rules.
+
+## Transport priorities
+
+When several goods wait at one flag for the same road, the good with the highest transport priority goes next. A new game gives each good the original's default rank, and the game reads these ranks from the install's `Siedler1.exe`. Before this, a second log at a woodcutter's flag could stay there for good. A good that gets a road where another good already waits takes that place only when its rank is higher. An install whose program does not hold the ranks where expected is refused with a message. The routines are `0x445570` (the default ranks), `0x43b054` (the carrier's exchange), and `0x46501a` (the direction step); `docs/rules/goods.md` describes the rules.
