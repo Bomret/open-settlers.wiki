@@ -40,3 +40,9 @@ Open Settlers now names the original's bare codes: map object codes, settler job
 ## Layouts set up a game by hand
 
 Developers can now draw a map and set up a game in a JSONC file called a layout, then start the game view on it with `--layout <file>`. A layout holds the map's height, terrain, and objects, then a castle, flags, roads, a woodcutter's hut, a woodcutter or a carrier, and goods on flags. The game refuses an entry it cannot place and names the file and the entry. Play scripts gain a `fast-forward` step that runs the game's ticks without drawing until a settler of a job reaches a state or carries a good, so a script reaches a moment in seconds without clicks. `tools/play-run.sh` takes `--game-view` and `--layout <file>`. `layouts/woodcutter.jsonc` and `layouts/carrier.jsonc` are the first layouts. The README's "Run a play script" and the verification guide describe them.
+
+## Thing history
+
+Every settler, building, and flag has a thing ID such as `settler#12.3`: its kind, its slot, and a count of how often that slot was filled, so no ID is handed out twice in a game. The game records an event for each change a rule makes to one of these things. An event holds the tick, the rule that made it, the thing's state after the change, and the cause, which is the player's command or the rule area that acted on its own.
+
+Play scripts use this to follow one thing over time. The steps `name`, `mark`, `expect <alias>.<field>`, `expect-event`, `expect-gone`, and `events` check a thing's fields and events in the game view, and the `list` file shows the IDs and links. Recording never changes the game: the same seed and commands give the same digest. The example is `play/named-woodcutter.play`.
