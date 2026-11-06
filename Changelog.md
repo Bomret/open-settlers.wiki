@@ -32,3 +32,7 @@ In the game view the carrier and the woodcutter walk as whole figures, with the 
 ## Transport priorities
 
 When several goods wait at one flag for the same road, the good with the highest transport priority goes next. A new game gives each good the original's default rank, and the game reads these ranks from the install's `Siedler1.exe`. Before this, a second log at a woodcutter's flag could stay there for good. A good that gets a road where another good already waits takes that place only when its rank is higher. An install whose program does not hold the ranks where expected is refused with a message. The routines are `0x445570` (the default ranks), `0x43b054` (the carrier's exchange), and `0x46501a` (the direction step); `docs/rules/goods.md` describes the rules.
+
+## Play scripts check what stands on the map
+
+Open Settlers now names the original's bare codes: map object codes, settler jobs and states, and building types get a name wherever the project holds evidence for one, and the raw value always shows beside it. Play scripts use the names. The `list` step writes every thing on the map (map objects in the map view; map objects, settlers, buildings, flags, and road nodes in the game view) to a file, and the `expect-at` and `expect-count` steps check that a node holds a thing, or how many things match a kind or a name. `tools/play-run.sh` takes `--game-view` to run a script on the game view. Developers who write play scripts find the steps in the README's "Run a play script".
