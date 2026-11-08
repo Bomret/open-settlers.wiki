@@ -12,8 +12,9 @@ entries of the graphics archive. Source note: `docs/rules/map-objects.md` in the
 
 ## Where the sprite sits
 
-An object is drawn at its tile node plus 16 pixels east and 8 south, then moved by the signed offsets in the sprite's
-own header. The original also draws a shadow mask first; the engine draws no shadow.
+An object is drawn at its tile node, the point where the terrain's triangles and the roads meet, then moved by the
+signed offsets in the sprite's own header. A flag's pole stands where its roads end, as screenshots of the original
+show, held outside the repository; the placement is inferred from them. The original draws a hard-edged shadow mask first, in one palette index, with no blending. The engine draws the same shadow right before the sprite of each object, castle, woodcutter's hut, flag, and settler. The goods on a flag and the water have no shadow.
 
 ## Transparency
 
