@@ -1,6 +1,6 @@
 # Architecture
 
-Open Settlers is an engine for Die Siedler (1993) on Godot 4 with C#. It reads the files of an install you own and ships none of them. This page describes how the simulation is built, so that you know where new code belongs. The terms `Job`, `Activity`, and `RuleTables` are defined in the glossary, `CONTEXT.md` in the repository root.
+Open Settlers is an engine for Die Siedler (1993) on Godot 4 with C#. It reads the files of an install you own and ships none of them. It ships one content set of its own graphics. This page describes how the simulation is built, so that you know where new code belongs. The terms `Job`, `Activity`, and `RuleTables` are defined in the glossary, `CONTEXT.md` in the repository root.
 
 ## Why the simulation is typed
 
@@ -16,7 +16,7 @@ The simulation is three class-library assemblies. Each depends only inward, and 
 | Application | `src/Application/` | `Game`, the coordinator, with a handler for each command, the command queue, the game history, and the rules as behaviors (carriers, goods, removal, walking home, woodcutting). It references the domain. |
 | Adapters | `src/Adapters/Simulation/` | The edge: importers that turn the original's bytes into the typed model (program tables, map generator output, layouts) and exporters that turn it back (the digest, event snapshots). It references the domain and the application. |
 
-The Godot views read the game and the typed model directly.
+The Godot views read the game and the typed model directly. They draw through a graphics source: the map view asks a source for an image for each draw term (a terrain triangle, a map object, a settler figure), and the source answers with RGBA pixels. One source reads the art of the install, and one reads the repository's content set. The simulation references no graphics source, so the same seed and commands give the same game digest under both. The original's graphics encoding (entry numbers, palette indexes) stays inside the install's source. The page Graphics sources describes the sources.
 
 ## Where new code goes
 
