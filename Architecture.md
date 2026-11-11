@@ -13,7 +13,7 @@ The simulation is three class-library assemblies. Each depends only inward, and 
 | Layer | Folder | Holds |
 |---|---|---|
 | Domain | `src/Domain/` | The typed model: map, flag table, road network, building and settler tables, `Job`, `Activity`, and `RuleTables`. It references no other project. |
-| Application | `src/Application/` | `Game`, the coordinator, with a handler for each command, the command queue, the game history, and the rules as behaviors (carriers, goods, removal, walking home, woodcutting). It references the domain. |
+| Application | `src/Application/` | `Game`, the coordinator, with a handler for each command, the command queue, the game history, and the rules as behaviors (carriers, goods, removal, walking home, woodcutting, forestry, stonecutting, sawmilling, building sites, the builder, and the digger). It references the domain. |
 | Adapters | `src/Adapters/Simulation/` | The edge: importers that turn the original's bytes into the typed model (program tables, map generator output, layouts) and exporters that turn it back (the digest, event snapshots). It references the domain and the application. |
 
 The Godot views read the game and the typed model directly. They draw through a graphics source: the map view asks a source for an image for each draw term (a terrain triangle, a map object, a settler figure), and the source answers with RGBA pixels. One source reads the art of the install, and one reads the repository's content set. The simulation references no graphics source, so the same seed and commands give the same game digest under both. The original's graphics encoding (entry numbers, palette indexes) stays inside the install's source. The page Graphics sources describes the sources.
