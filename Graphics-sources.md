@@ -15,7 +15,7 @@ A bad `--graphics` value exits with code 4 and names the known sources. These ar
 
 ## What the Open Settlers set draws
 
-The set draws these things: flat terrain and road strips, crude shapes for the flag, the map objects, the castle, the woodcutter's hut, and the goods at flags, and one figure per job and kind of activity for the settlers. The player shows as a colored mark on a settler. It draws nothing for the water ripple and for shadows.
+The set draws these things: flat terrain and road strips, crude shapes for the flag, the map objects, the castle, the huts of the woodcutter, the stonecutter, and the forester, the sawmill, the building sites that have not started, and the goods at flags, and one figure per job and kind of activity for the settlers. The player shows as a colored mark on a settler. It draws nothing for the water ripple and for shadows.
 
 ## The content set format
 
@@ -26,7 +26,8 @@ Each manifest key names one draw term, and its value is `{ "image": "<path>", "a
 - `terrain/<code>/upper` and `terrain/<code>/lower`: the two triangles of each terrain code.
 - `road/east`, `road/south-east`, and `road/south`: the road strips.
 - `object/flag` and `object/<code>`: the flag and the map objects of the codes 8 to 127.
-- `building/castle` and `building/woodcutter`.
+- `building/castle`, `building/woodcutter`, `building/stonecutter`, `building/forester`, and `building/sawmill`: the finished buildings.
+- `building/site-small` and `building/site-large`: a building site that has not started. `building/stage-small` and `building/stage-large`: the scaffold a site grows as its progress rises.
 - `good/<code>`: one for each of the 32 goods.
 - `settler/<job>/<kind>`: one for each job and kind of activity of a settler.
 
