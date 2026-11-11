@@ -1,39 +1,31 @@
 # Build and setup
 
-Open Settlers is a Godot 4 project in C#. It ships no game content and reads the files of a game install
-that you own. This page tells you what to install and how to build and test the project.
+Open Settlers is a Godot 4 project in C#. It ships no game content and reads the files of a game install that you own. This page tells you what to install and how to build and test the project.
 
 ## Requirements
 
-- Godot 4.7 .NET build. On macOS: `brew install --cask godot-mono`.
-- .NET SDK 10, pinned in `global.json`. The project targets `net8.0`.
-- An install of The Settlers History Edition (Ubisoft). It is the reference install: the project reads
-  its data files and recovers the game's rules from its program `Siedler1.exe`.
+- [mise](https://mise.jdx.dev). It installs the tools that `mise.toml` pins: the .NET SDKs 10 and 8, the Godot 4.7.2 .NET build, CSharpier, and, for rule recovery, a JDK, Gradle, Python, and Ghidra. The project targets `net8.0` and builds with SDK 10.
+- Windows: the Microsoft Visual C++ Redistributable, which mise needs. Linux: the ICU library, which .NET loads.
+- An install of The Settlers History Edition (Ubisoft). It is the reference install: the project reads its data files and recovers the game's rules from its program `Siedler1.exe`.
 
-## Get the History Edition install
+## Set up
 
-Ubisoft Connect installs the History Edition and runs only on Windows. On macOS or Linux:
+```sh
+mise install
+```
 
-1. Install The Settlers History Edition through Ubisoft Connect on a Windows computer or in a Windows
-   virtual machine.
-2. Copy the game folder unchanged to your computer. The game folder holds `Siedler1.exe` and the folders
-   `loca/` and `snd/`.
-3. Pass that folder as `--game`, or set `SIEDLER_DIR` to it.
-
-The engine does not support an install of the DOS CD release.
+Create the gitignored `mise.local.toml` with `SIEDLER_DIR = "<path of the install>"` under `[env]`. To get the install on macOS or Linux, follow [Getting started](https://github.com/Bomret/open-settlers/wiki/Getting-started).
 
 ## Build and test
 
+Run every command through its mise task, so the pinned tools and `SIEDLER_DIR` are on hand:
+
 ```sh
-dotnet tool restore
-dotnet csharpier check .
-dotnet test --project tests/OpenSettlers.Tests
-dotnet build OpenSettlers.csproj
+mise run check
 ```
 
-The unit tests need neither Godot nor an install.
+`mise run check` checks the formatting, runs the unit tests, and builds the project. The unit tests need neither Godot, the install, nor Ghidra. `mise run test` runs them alone, and `mise run format` formats the code. `mise run test:integration` runs the tests that need the install and Ghidra. Run it before you open a pull request that changes the install readers or the emulator tools.
 
 ## Recovered rules
 
-The rules that the project recovers from `Siedler1.exe` live in the repository under `docs/rules/`, each
-with its address in the program as evidence.
+The rules that the project recovers from `Siedler1.exe` live in the repository under `docs/rules/`, each with its address in the program as evidence. `CONTRIBUTING.md` in the repository lists the contribution rules.
