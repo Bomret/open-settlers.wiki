@@ -8,3 +8,4 @@ Pages for people who read or change Die Siedler's game content: one page per gam
 - [Map objects](https://github.com/Bomret/open-settlers/wiki/Map-objects): Which sprite an object code names, where it sits on its tile, and how empty pixels are left.
 - [Map start](https://github.com/Bomret/open-settlers/wiki/Map-start): How a free game's seed becomes the map seed, and the random generator behind it.
 - [Graphics sources](https://github.com/Bomret/open-settlers/wiki/Graphics-sources): choose where the map view gets its images, and how the repository's own content set is built
+- [Text files](https://github.com/Bomret/open-settlers/wiki/Text-files): how the game reads the language files in `loca/` and which lines it accepts
