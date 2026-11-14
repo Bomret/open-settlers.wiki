@@ -15,7 +15,7 @@ A bad `--graphics` value exits with code 4 and names the known sources. These ar
 
 ## What the Open Settlers set draws
 
-The set draws these things: flat terrain and road strips, crude shapes for the flag, the map objects, the castle, the huts of the woodcutter, the stonecutter, and the forester, the sawmill, the building sites that have not started, and the goods at flags, and one figure per job and kind of activity for the settlers. The player shows as a colored mark on a settler. It draws nothing for the water ripple and for shadows.
+The set draws these things: flat terrain and road strips, crude shapes for the flag, the map objects, the castle, the huts of the woodcutter, the stonecutter, and the forester, the sawmill, the building sites that have not started, the goods at flags, the four build markers of the build-site overlay, and one figure per job and kind of activity for the settlers. The player shows as a colored mark on a settler. It draws nothing for the water ripple and for shadows.
 
 ## The content set format
 
@@ -29,6 +29,7 @@ Each manifest key names one draw term, and its value is `{ "image": "<path>", "a
 - `building/castle`, `building/woodcutter`, `building/stonecutter`, `building/forester`, and `building/sawmill`: the finished buildings.
 - `building/site-small` and `building/site-large`: a building site that has not started. `building/stage-small` and `building/stage-large`: the scaffold a site grows as its progress rises.
 - `good/<code>`: one for each of the 32 goods.
+- `marker/flag`, `marker/mine`, `marker/small`, and `marker/large`: the build markers the game view's Build help shows. The game draws no shadow under them.
 - `settler/<job>/<kind>`: one for each job and kind of activity of a settler.
 
 The set needs every key, because a draw term with no image breaks it. The path to the keys is `src/MapView/OpenSettlersSource.cs`. The folder carries a `.gdignore`, so Godot does not import the PNGs: the view reads them at runtime. `tools/open-settlers-art.py` writes the manifest and the PNGs of the shipped set.
