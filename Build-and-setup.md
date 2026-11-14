@@ -26,6 +26,8 @@ mise run check
 
 `mise run check` checks the formatting, runs the unit tests, and builds the project. The unit tests need neither Godot, the install, nor Ghidra. `mise run test` runs them alone, and `mise run format` formats the code. `mise run test:integration` runs the tests that need the install and Ghidra. Run it before you open a pull request that changes the install readers or the emulator tools.
 
+The build enforces the code style. The rules that the repository's coding guide (`docs/agents/CODING.md`) lists under "What the build enforces" are build errors in every project: the access modifiers, `var`, readonly fields, braces, naming, collection expressions, primary constructors, and, outside the test project, doc comments. A violation fails `mise run check`, a plain build, a play run, and the Godot editor's build alike, and prints as `<file>(<line>,<column>): error <rule ID>: <message>`. `docs/agents/toolchain.md` in the repository says how to fix one. The analyzers come with the .NET SDK that `mise.toml` pins, so a newer SDK can report new findings.
+
 ## Recovered rules
 
 The rules that the project recovers from `Siedler1.exe` live in the repository under `docs/rules/`, each with its address in the program as evidence. `CONTRIBUTING.md` in the repository lists the contribution rules.
