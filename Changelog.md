@@ -58,3 +58,11 @@ The map view and the game view draw through a graphics source, chosen with `--gr
 ## Construction
 
 The game view has four build buttons, Woodcutter, Forester, Stonecutter, and Sawmill. A click puts a building site and its flag on the map. The castle hands out planks and stones, and carriers bring them over the roads to the site. A large site, the sawmill, first waits for a digger who levels its ground. A builder then builds the site from the planks and stones into a working building, and its worker walks to it. The forester plants saplings that grow into trees, the woodcutter fells them, the sawmiller saws the logs into planks, and the stonecutter cuts stone heaps into stones. Taking a site down returns its goods. The bar shows the castle's log, plank, and stone counts. The Open Settlers graphics set draws the new buildings, sites, and settlers. Each rule follows the original program's code, and `docs/rules/` records them.
+
+## Build-site overlay
+
+The game view's Build help button shows what may be put on every node of the player's territory. That is a flag, a mine, a
+small building, or a large building. Before the castle stands, it shows the castle sites. The History Edition source draws
+the original's markers, entries 367 to 370 of the graphics archive, with no shadow. The Open Settlers content set draws
+four images of the repository's own. The overlay follows every change of the game and changes nothing in it.
+The rule notes record the original's overlay: which nodes it judges, the marker for each judgment, and its toggle.
