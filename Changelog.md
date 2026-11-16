@@ -66,3 +66,11 @@ small building, or a large building. Before the castle stands, it shows the cast
 the original's markers, entries 367 to 370 of the graphics archive, with no shadow. The Open Settlers content set draws
 four images of the repository's own. The overlay follows every change of the game and changes nothing in it.
 The rule notes record the original's overlay: which nodes it judges, the marker for each judgment, and its toggle.
+
+## Rule edges
+
+Three rules follow the original program at their edges. A lake's detail moves to a neighboring lake node at every
+detail, and the cap of 10 limits only its growth, so the water of a game's lakes changes as in the original. A terrain
+triangle whose nodes differ in height by more than four draws the texture the original's unchecked table index
+reaches. The asset browser reports a music file whose tempo event is not 3 bytes long as unreadable, with the track
+and the length.
