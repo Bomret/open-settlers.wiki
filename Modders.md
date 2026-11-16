@@ -10,3 +10,4 @@ Pages for people who read or change Die Siedler's game content: one page per gam
 - [Graphics sources](https://github.com/Bomret/open-settlers/wiki/Graphics-sources): choose where the map view gets its images, and how the repository's own content set is built
 - [Text files](https://github.com/Bomret/open-settlers/wiki/Text-files): how the game reads the language files in `loca/` and which lines it accepts
 - [Graphics images](https://github.com/Bomret/open-settlers/wiki/Graphics-images): the image entries of the graphics archives and how the terrain is drawn from them.
+- [Music file](https://github.com/Bomret/open-settlers/wiki/Music-file): the one music file of the install, what it holds, and what the engine reads from it.
