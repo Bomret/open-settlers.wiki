@@ -1,6 +1,17 @@
 # Getting started
 
-Open Settlers is an engine for Die Siedler (Blue Byte, 1993). It ships no game content. It reads the files of an install of The Settlers History Edition that you own. The engine does not support the DOS CD release.
+Open Settlers is an engine for Die Siedler (Blue Byte, 1993). It ships no game content of the original. It reads the files of an install of The Settlers History Edition that you own. It also runs on the basic content set of the repository, which needs no install. The engine does not support the DOS CD release.
+
+## Run without the game
+
+The basic content set lets you run the engine without an install. Its art and its rules are the project's own. A game on it plays the original's loops with other numbers and looks. Run `mise install` once in the repository root (see "Set up the tools"), then:
+
+```sh
+mise run map -- --content-set basic
+mise run game -- --content-set basic
+```
+
+On the basic set `SIEDLER_DIR` and `--game` are not read. The asset check and the asset browser need an install. [Graphics sources](https://github.com/Bomret/open-settlers/wiki/Graphics-sources) describes the set.
 
 ## Get the install
 
@@ -14,7 +25,7 @@ Ubisoft Connect installs the History Edition and runs only on Windows. On macOS 
 mise install
 ```
 
-Then create the file `mise.local.toml` in the repository root with the path of your install:
+To use the install, create the file `mise.local.toml` in the repository root with its path:
 
 ```toml
 [env]
@@ -52,6 +63,6 @@ mise run map
 mise run game
 ```
 
-Both take `-- --seed <seed> --size <1|2|3>` to open on a given map. The [Graphics sources](https://github.com/Bomret/open-settlers/wiki/Graphics-sources) page describes how to draw with the repository's own images instead of the install's art. The rules still come from `Siedler1.exe`, so every mode needs the install.
+Both take `-- --seed <seed> --size <1|2|3>` to open on a given map. On the History Edition, the default, every mode needs the install. `-- --content-set basic` runs on the basic set instead. The [Graphics sources](https://github.com/Bomret/open-settlers/wiki/Graphics-sources) page describes the two sets.
 
 No mode changes the install.
