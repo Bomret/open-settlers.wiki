@@ -74,3 +74,15 @@ detail, and the cap of 10 limits only its growth, so the water of a game's lakes
 triangle whose nodes differ in height by more than four draws the texture the original's unchecked table index
 reaches. The asset browser reports a music file whose tempo event is not 3 bytes long as unreadable, with the track
 and the length.
+
+## Food buildings
+
+The game view builds six more buildings: a fisher's hut, a farm, a mill, a bakery, a pig farm, and a butcher's shop. Each has a Build button beside the first four. The original has no well, so none is built. Every building gets its worker from the castle, and each worker follows the original program's work cycle.
+
+- The fisher casts at a lake and carries fish home.
+- The farmer sows and harvests grain in fields around the farm, and a field blocks a flag, a road, and a building as it does in the original.
+- The miller turns grain into flour, and the baker turns flour into bread.
+- The pig farmer raises pigs on grain, and the butcher turns a pig into meat.
+- The mill and the pig farm both ask for grain. The two start ranks of their requests decide how the castle's grain splits between them.
+
+A new layout file can place each building, and the play run `play/food-chain.play` runs the whole chain to eight breads. The content set (`content/open-settlers/`) holds a stand-in picture of each building, worker, field, and good. The rules are in `docs/rules/` (`food-buildings.md` and the note of each building), and the "Run a play script" section of the README lists the steps.
