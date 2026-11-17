@@ -6,7 +6,7 @@ Open Settlers is a Godot 4 project in C#. It ships no game content and reads the
 
 - [mise](https://mise.jdx.dev). It installs the tools that `mise.toml` pins: the .NET SDKs 10 and 8, the Godot 4.7.2 .NET build, CSharpier, and, for rule recovery, a JDK, Gradle, Python, and Ghidra. The project targets `net8.0` and builds with SDK 10.
 - Windows: the Microsoft Visual C++ Redistributable, which mise needs. Linux: the ICU library, which .NET loads.
-- An install of The Settlers History Edition (Ubisoft). It is the reference install: the project reads its data files and recovers the game's rules from its program `Siedler1.exe`.
+- An install of The Settlers History Edition (Ubisoft). It is the reference install. The project reads its data files and recovers the game's rules from its program `Siedler1.exe`. You need it for the original's art and rules and for rule recovery. Without one, you build, test, and run the engine on the basic content set (`--content-set basic`). That set holds stand-in rules and art of the project's own.
 
 ## Set up
 
@@ -14,7 +14,7 @@ Open Settlers is a Godot 4 project in C#. It ships no game content and reads the
 mise install
 ```
 
-Create the gitignored `mise.local.toml` with `SIEDLER_DIR = "<path of the install>"` under `[env]`. To get the install on macOS or Linux, follow [Getting started](https://github.com/Bomret/open-settlers/wiki/Getting-started).
+To use an install, create the gitignored `mise.local.toml` with `SIEDLER_DIR = "<path of the install>"` under `[env]`. To get the install on macOS or Linux, follow [Getting started](https://github.com/Bomret/open-settlers/wiki/Getting-started).
 
 ## Build and test
 
