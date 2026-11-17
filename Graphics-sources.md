@@ -1,21 +1,25 @@
 # Graphics sources
 
-The map view and the game view get every image from a graphics source. The sources are `history-edition` and `open-settlers`. The split keeps the view's drawing code apart from where the art comes from. A source can change without a change to the rules or to the simulation. One seed and one command list give the same game under both.
+This page describes the content sets. A content set is where a run gets all of its game data: the images the map view and the game view draw, the rules, and the settlers' walk steps. The graphics source is the part that supplies the images. The sets are `history-edition` and `basic`. Keeping the data in a set keeps the views' drawing code apart from where the art and the rules come from. It also lets a contributor without a copy of the game run the engine.
 
-## Choose a source
+## Choose a content set
 
-Pass `--graphics <history-edition|open-settlers>` with `--map`, `--game-view`, or `--layout`. It also works with `--play`. Without the flag the view uses `history-edition`.
+Pass `--content-set <basic|history-edition>` with `--map`, `--game-view`, `--layout`, or `--seed-info`. It also works with `--play`. Without the flag the run uses `history-edition`.
 
-- **`history-edition`** draws the art of the install you own, read at runtime from its graphics archive.
-- **`open-settlers`** draws from the repository's own content set, `content/open-settlers/`. The set holds nothing derived from an install.
+- **`history-edition`** draws the art of the install you own, read at runtime from its graphics archive. Its rules and the settlers' step offsets come from the install too, so it needs the install.
+- **`basic`** draws from the repository's own content set, `content/basic/`, and reads its rules from `content/basic/rules/`. The set holds nothing derived from an install, and a run on it needs no install and no `SIEDLER_DIR`.
 
-Both sources still need the install, because the game's rules come from `Siedler1.exe`.
+A bad `--content-set` value exits with code 4 and names the known sets. These are bad: an unknown name, a missing value, a repeat, and use with the asset browser or `--check`. `--graphics` is a bad argument too, and its message names `--content-set`.
 
-A bad `--graphics` value exits with code 4 and names the known sources. These are bad: an unknown name, a missing value, a repeat, and use with the asset browser, `--check`, or `--seed-info`.
+## Stand-in rules
 
-## What the Open Settlers set draws
+The basic set's rules are values the project invented: the rules of the buildings, goods, jobs, and world, and the walk steps, written as JSONC files in readable terms (`buildings.jsonc`, `goods.jsonc`, `jobs.jsonc`, `world.jsonc`, `walk-steps.jsonc`). They are not the original's rules. A seed gives another map and another game on the basic set than on the History Edition set, and a game on the basic set plays the original's loops (construction, wood, stone, food) with its own numbers and looks. A check against the original needs the install.
 
-The set draws these things: flat terrain and road strips, crude shapes for the flag, the map objects, the castle, the huts of the woodcutter, the stonecutter, and the forester, the sawmill, the building sites that have not started, the goods at flags, the four build markers of the build-site overlay, and one figure per job and kind of activity for the settlers. The player shows as a colored mark on a settler. It draws nothing for the water ripple and for shadows.
+A broken rules file shows an error in the view that names the file and draws no map.
+
+## What the basic set draws
+
+The set draws these things: flat terrain and road strips, crude shapes for the flag, the map objects, the castle, the huts and buildings of the woodcutter, the stonecutter, the forester, the sawmill, the fisher, the farm, the mill, the baker, the pig farm, and the butcher, the building sites that have not started, the goods at flags, the four build markers of the build-site overlay, and one figure per job and kind of activity for the settlers. The player shows as a colored mark on a settler. It draws nothing for the water ripple and for shadows.
 
 ## The content set format
 
@@ -26,18 +30,16 @@ Each manifest key names one draw term, and its value is `{ "image": "<path>", "a
 - `terrain/<code>/upper` and `terrain/<code>/lower`: the two triangles of each terrain code.
 - `road/east`, `road/south-east`, and `road/south`: the road strips.
 - `object/flag` and `object/<code>`: the flag and the map objects of the codes 8 to 127.
-- `building/castle`, `building/woodcutter`, `building/stonecutter`, `building/forester`, and `building/sawmill`: the finished buildings.
+- `building/<name>`: the finished buildings, for the castle and the woodcutter, stonecutter, forester, sawmill, fisher, farm, mill, baker, pig farm, and butcher.
 - `building/site-small` and `building/site-large`: a building site that has not started. `building/stage-small` and `building/stage-large`: the scaffold a site grows as its progress rises.
 - `good/<code>`: one for each of the 32 goods.
 - `marker/flag`, `marker/mine`, `marker/small`, and `marker/large`: the build markers the game view's Build help shows. The game draws no shadow under them.
 - `settler/<job>/<kind>`: one for each job and kind of activity of a settler.
 
-The set needs every key, because a draw term with no image breaks it. The path to the keys is `src/MapView/OpenSettlersSource.cs`. The folder carries a `.gdignore`, so Godot does not import the PNGs: the view reads them at runtime. `tools/open-settlers-art.py` writes the manifest and the PNGs of the shipped set.
+The set needs every key, because a draw term with no image breaks it. The folder carries a `.gdignore`, so Godot does not import the PNGs: the view reads them at runtime. `tools/basic-art.py` writes the manifest and the PNGs of the shipped set.
 
 A broken set shows an error in the view that names `manifest.json` and the key, and draws no map. These break a set: a malformed manifest, a draw term with no image, a missing or undecodable PNG, a missing or non-integer anchor, a duplicate key, and a path that is absolute or leaves the set.
 
 ## Limits
 
-The launch names its two sources in code. A folder added under `content/` is not selectable with `--graphics`, so a modder changes the shipped `content/open-settlers/` set and cannot add a third source without a code change.
-
-A content set holds graphics only. Rule data comes from `Siedler1.exe` under every source, so a set cannot change a rule.
+The launch names its two sets in code. A folder added under `content/` is not selectable with `--content-set`, so a modder changes the shipped `content/basic/` set and cannot add a third set without a code change.
