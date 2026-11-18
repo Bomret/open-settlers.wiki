@@ -24,7 +24,7 @@ Run every command through its mise task, so the pinned tools and `SIEDLER_DIR` a
 mise run check
 ```
 
-`mise run check` checks the formatting, runs the unit tests, and builds the project. The unit tests need neither Godot, the install, nor Ghidra. `mise run test` runs them alone, and `mise run format` formats the code. `mise run test:integration` runs the tests that need the install and Ghidra. Run it before you open a pull request that changes the install readers or the emulator tools.
+`mise run check` checks the formatting, runs the unit tests, and builds the project. The unit tests need neither Godot, the install, nor Ghidra. They need git and a git checkout: one of them judges the files git would commit, and fails without git. `mise run test` runs them alone, and `mise run format` formats the code. `mise run test:integration` runs the tests that need the install and Ghidra. Run it before you open a pull request that changes the install readers or the emulator tools.
 
 The build enforces the code style. The rules that the repository's coding guide (`docs/agents/CODING.md`) lists under "What the build enforces" are build errors in every project: the access modifiers, `var`, readonly fields, braces, naming, collection expressions, primary constructors, and, outside the test project, doc comments. A violation fails `mise run check`, a plain build, a play run, and the Godot editor's build alike, and prints as `<file>(<line>,<column>): error <rule ID>: <message>`. `docs/agents/toolchain.md` in the repository says how to fix one. The analyzers come with the .NET SDK that `mise.toml` pins, so a newer SDK can report new findings.
 
