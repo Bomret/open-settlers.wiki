@@ -129,3 +129,12 @@ game's changes around the end, and are gone once the road is built or dropped. A
 The History Edition content draws the original's images; the basic content set draws its own images for the three marks
 and for each slope from -4 to 4 (`road-marker/...`). The rule is recovered from the game's program and recorded in
 `docs/rules/roads.md`, "The road markers".
+
+## Castle under construction
+
+After the player places the castle, the game view draws it growing from the bottom up while its first settler builds it, and
+draws it whole from the moment it stands. The growth follows the castle's progress in the game alone, so the view keeps no
+timer of its own. The castle shows no ground, base, or scaffold under it, as in the original game: the original draws the
+finished castle's image cut to its progress, over the castle's whole shadow. The History Edition content draws the
+original's castle; the basic content set grows its own castle image. The rule is recovered from the game's program and
+recorded in `docs/rules/construction.md`, "The castle under construction".
