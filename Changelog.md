@@ -146,3 +146,11 @@ until the burn frees its node. The flames flicker: their phase follows the burn'
 writes nothing into the game. The History Edition content draws the original's flames, read from the game's program; the
 basic content set draws plain flames of its own at places of its own choosing. The rule is recovered from the game's
 program and recorded in `docs/rules/removal.md`, "The burning draw". The fire's sound is not played yet.
+
+## Work areas
+
+The game view has a Work areas button. While it is on, a translucent yellow tint shows every node that one of your
+woodcutter's, stonecutter's, forester's, fisher's, or farm buildings searches, building sites included. While it is on and
+one of those build buttons is pressed, a green disc marks each node where the building fits and its worker would find a
+target, and a red ring marks each node where he would find none. The button changes nothing in the game. See
+[Controls](https://github.com/Bomret/open-settlers/wiki/Controls) for the details.
