@@ -119,3 +119,13 @@ The food layout names the scythe, the butcher's knife, and the grain its buildin
 `layouts/castle-contents.jsonc` with `play/castle-contents.play` shows a castle of two carriers and one settler without a job. Of
 its two sawmills, the first takes the settler without a job and the second finds no settler. The rules are in `docs/rules/layouts.md`, "The castle's goods" and "The
 castle's settlers".
+
+## Road markers
+
+While a road is drawn in the game view, the road markers show what the next step does: the end mark on the end of the
+road, and on each of its six neighbors a blocked mark where the step is refused, a way-back mark on the node the road came
+from, or a slope mark for the height difference of the step. The markers change with each step and step back, follow the
+game's changes around the end, and are gone once the road is built or dropped. A click on a marker is a click on its node.
+The History Edition content draws the original's images; the basic content set draws its own images for the three marks
+and for each slope from -4 to 4 (`road-marker/...`). The rule is recovered from the game's program and recorded in
+`docs/rules/roads.md`, "The road markers".
