@@ -19,7 +19,7 @@ A broken rules file shows an error in the view that names the file and draws no 
 
 ## What the basic set draws
 
-The set draws these things: flat terrain and road strips, crude shapes for the flag, the map objects, the castle, the huts and buildings of the woodcutter, the stonecutter, the forester, the sawmill, the fisher, the farm, the mill, the baker, the pig farm, and the butcher, the building sites that have not started, the goods at flags, the four build markers of the build-site overlay, and one figure per job and kind of activity for the settlers. The player shows as a colored mark on a settler. It draws nothing for the water ripple and for shadows.
+The set draws these things: flat terrain and road strips, crude shapes for the flag, the map objects, the castle, the huts and buildings of the woodcutter, the stonecutter, the forester, the sawmill, the fisher, the farm, the mill, the baker, the pig farm, and the butcher, the building sites that have not started, the goods at flags, the four build markers of the build-site overlay, the border posts of the territory (a pole on land and a post in water, whatever the slope), and one figure per job and kind of activity for the settlers. The player shows as a colored mark on a settler. It draws nothing for the water ripple and for shadows.
 
 ## The content set format
 
@@ -34,6 +34,7 @@ Each manifest key names one draw term, and its value is `{ "image": "<path>", "a
 - `building/site-small` and `building/site-large`: a building site that has not started. `building/stage-small` and `building/stage-large`: the scaffold a site grows as its progress rises.
 - `good/<code>`: one for each of the 32 goods.
 - `marker/flag`, `marker/mine`, `marker/small`, and `marker/large`: the build markers the game view's Build help shows. The game draws no shadow under them.
+- `border/pole` and `border/water`: the border post on land and the one in water, drawn on each edge between two nodes whose owners differ and where no road lies.
 - `settler/<job>/<kind>`: one for each job and kind of activity of a settler.
 
 The set needs every key, because a draw term with no image breaks it. The folder carries a `.gdignore`, so Godot does not import the PNGs: the view reads them at runtime. `tools/basic-art.py` writes the manifest and the PNGs of the shipped set.
