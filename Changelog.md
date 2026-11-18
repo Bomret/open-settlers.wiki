@@ -154,3 +154,11 @@ woodcutter's, stonecutter's, forester's, fisher's, or farm buildings searches, b
 one of those build buttons is pressed, a green disc marks each node where the building fits and its worker would find a
 target, and a red ring marks each node where he would find none. The button changes nothing in the game. See
 [Controls](https://github.com/Bomret/open-settlers/wiki/Controls) for the details.
+
+## Busy roads
+
+A road gets more carriers when goods pile up at one of its flags. When three or more goods at a flag head along the same road, the flag asks the castle for another carrier for that road. It asks until the road holds as many carriers as its length allows. A road of up to three steps holds one carrier. Longer roads hold more. The castle makes the new carrier from one of its settlers without a job.
+
+At a flag with seven or more goods, new goods at that flag do not take its busy roads. A carrier on a road with two or more carriers does not wait at the end of the road. It walks back and forth along the road. After four trips that find nothing to carry, it leaves the road and walks to a storage.
+
+In the recorded games of the original, a worker at a flag with seven or more goods steps out of its building at the same moment as in the engine. The rules come from the original program's routines `0x46414d`, `0x43bc52`, and `0x43aea4`. `docs/rules/carriers.md` describes them.
