@@ -9,7 +9,7 @@ Pass `--content-set <basic|history-edition>` with `--map`, `--game-view`, `--lay
 - **`history-edition`** draws the art of the install you own, read at runtime from its graphics archive. Its rules and the settlers' step offsets come from the install too, so it needs the install.
 - **`basic`** draws from the repository's own content set, `content/basic/`, and reads its rules from `content/basic/rules/`. The set holds nothing derived from an install, and a run on it needs no install and no `SIEDLER_DIR`.
 
-A bad `--content-set` value exits with code 4 and names the known sets. These are bad: an unknown name, a missing value, a repeat, and use with the asset browser or `--check`. `--graphics` is a bad argument too, and its message names `--content-set`.
+A bad `--content-set` value exits with code 4 and names the known sets. These are bad: an unknown name, a missing value, a repeat, use with the asset browser or `--check`, and `--game` together with `--content-set basic`, since the basic set reads no install. `--graphics` is a bad argument too, and its message names `--content-set`.
 
 ## Stand-in rules
 
@@ -19,7 +19,7 @@ A broken rules file shows an error in the view that names the file and draws no 
 
 ## What the basic set draws
 
-The set draws these things: flat terrain and road strips, crude shapes for the flag, the map objects, the castle, the huts and buildings of the woodcutter, the stonecutter, the forester, the sawmill, the fisher, the farm, the mill, the baker, the pig farm, and the butcher, the building sites that have not started, the goods at flags, the four build markers of the build-site overlay, the border posts of the territory (a pole on land and a post in water, whatever the slope), and one figure per job and kind of activity for the settlers. The player shows as a colored mark on a settler. It draws nothing for the water ripple and for shadows.
+The set draws these things: flat terrain and road strips, crude shapes for the flag, the map objects, the castle, the huts and buildings of the woodcutter, the stonecutter, the forester, the sawmill, the fisher, the farm, the mill, the baker, the pig farm, and the butcher, the building sites that have not started, the goods at flags, the four build markers of the build-site overlay, the border posts of the territory (a pole on land and a post in water, whatever the slope), the road markers of road mode, and one figure per job and kind of activity for the settlers. The player shows as a colored mark on a settler. It draws nothing for the water ripple and for shadows.
 
 ## The content set format
 
@@ -35,6 +35,7 @@ Each manifest key names one draw term, and its value is `{ "image": "<path>", "a
 - `good/<code>`: one for each of the 32 goods.
 - `marker/flag`, `marker/mine`, `marker/small`, and `marker/large`: the build markers the game view's Build help shows. The game draws no shadow under them.
 - `border/pole` and `border/water`: the border post on land and the one in water, drawn on each edge between two nodes whose owners differ and where no road lies.
+- `road-marker/end`, `road-marker/blocked`, `road-marker/way-back`, and `road-marker/slope/<difference>` for each height difference from -4 to 4: the road markers the game view shows while a road is drawn. A slope beyond 4 either way draws nothing.
 - `settler/<job>/<kind>`: one for each job and kind of activity of a settler.
 
 The set needs every key, because a draw term with no image breaks it. The folder carries a `.gdignore`, so Godot does not import the PNGs: the view reads them at runtime. `tools/basic-art.py` writes the manifest and the PNGs of the shipped set.
@@ -44,3 +45,4 @@ A broken set shows an error in the view that names `manifest.json` and the key, 
 ## Limits
 
 The launch names its two sets in code. A folder added under `content/` is not selectable with `--content-set`, so a modder changes the shipped `content/basic/` set and cannot add a third set without a code change.
+
