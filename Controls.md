@@ -92,7 +92,8 @@ has not started.
 ### Remove
 
 A click takes down what stands on the node: a flag, a building, or the road through the node. The castle and its
-flag cannot be taken down.
+flag cannot be taken down. A building or a building site that is taken down burns: it stays drawn with flames over it until
+the burn frees its node.
 
 ### Build help
 
@@ -121,4 +122,5 @@ same. The markers follow every change of the game in the frame that shows it. Th
 ### Refused clicks
 
 A click that is refused changes nothing, and the view shows nothing for it. The game keeps running.
+
 
