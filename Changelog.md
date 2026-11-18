@@ -95,3 +95,12 @@ The castle gains new settlers over time, as in the original. From the castle's p
 - The launch option `--rate <0..40>` sets the rate of the game view, under the same rules as `--stock`.
 - The settler table holds 500, 1000, or 2000 settlers by map size, less one, and the supply makes none beyond it.
 - Not in the engine yet: several players' share of the settlers by their land, and storages other than the castle.
+
+## Territory border posts
+
+The map view and the game view draw the territory border: a border post on each edge between two neighbor nodes whose
+owners differ and where no road lies, a black and white pole on land and a red post in water, drawn with the roads so
+trees, buildings, flags, and settlers cover it. Placing the castle shows its border at once. The History Edition
+content draws the original's images, picked by the slope and the ground of the edge; the basic content set draws two
+plain stand-ins (`border/pole`, `border/water`). The rule is recovered from the game's program and recorded in
+`docs/rules/roads.md`, "How a border is drawn".
