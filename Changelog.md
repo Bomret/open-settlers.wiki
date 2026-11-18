@@ -138,3 +138,11 @@ timer of its own. The castle shows no ground, base, or scaffold under it, as in 
 finished castle's image cut to its progress, over the castle's whole shadow. The History Edition content draws the
 original's castle; the basic content set grows its own castle image. The rule is recovered from the game's program and
 recorded in `docs/rules/construction.md`, "The castle under construction".
+
+## Burning buildings
+
+A building or a building site taken down with the Remove button burns. The game view draws the building with flames over it
+until the burn frees its node. The flames flicker: their phase follows the burn's countdown at the game's clock. Drawing
+writes nothing into the game. The History Edition content draws the original's flames, read from the game's program; the
+basic content set draws plain flames of its own at places of its own choosing. The rule is recovered from the game's
+program and recorded in `docs/rules/removal.md`, "The burning draw". The fire's sound is not played yet.
