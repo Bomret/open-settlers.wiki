@@ -104,3 +104,18 @@ trees, buildings, flags, and settlers cover it. Placing the castle shows its bor
 content draws the original's images, picked by the slope and the ground of the edge; the basic content set draws two
 plain stand-ins (`border/pole`, `border/water`). The rule is recovered from the game's program and recorded in
 `docs/rules/roads.md`, "How a border is drawn".
+
+## Castle contents in layouts
+
+A layout's castle entry can name what the castle holds. `stock` names the goods by good name, such as `{"scythe": 1}`. The
+castle then holds exactly those counts and none of any other good, whatever start stock the seed draws. `settlers` names the
+settlers that wait in the castle by job name, such as `{"jobless": 1}`. The castle then holds its castle settler and exactly
+those settlers, in the order the file names them, in place of the 20 first settlers. Each key is optional and replaces only its
+own part, so every existing layout loads as before. Both keys are engine stand-ins: the original has no such start. A name
+that is no good's or no job's, a name given twice, and a bad count fail the load with a problem that names the file and the
+castle entry. The same names work on the install and on the basic content set.
+
+The food layout names the scythe, the butcher's knife, and the grain its buildings need, so it loads on the install.
+`layouts/castle-contents.jsonc` with `play/castle-contents.play` shows a castle of two carriers and one settler without a job. Of
+its two sawmills, the first takes the settler without a job and the second finds no settler. The rules are in `docs/rules/layouts.md`, "The castle's goods" and "The
+castle's settlers".
