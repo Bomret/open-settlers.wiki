@@ -162,3 +162,7 @@ A road gets more carriers when goods pile up at one of its flags. When three or 
 At a flag with seven or more goods, new goods at that flag do not take its busy roads. A carrier on a road with two or more carriers does not wait at the end of the road. It walks back and forth along the road. After four trips that find nothing to carry, it leaves the road and walks to a storage.
 
 In the recorded games of the original, a worker at a flag with seven or more goods steps out of its building at the same moment as in the engine. The rules come from the original program's routines `0x46414d`, `0x43bc52`, and `0x43aea4`. `docs/rules/carriers.md` describes them.
+
+## Territory
+
+The game view has three more build buttons: Guard hut, Watchtower, and Large castle. A finished military building asks the castle for a knight. The knight walks to the building and occupies it. An occupied building claims the land around it, and the border posts move out to the new edge of the territory. A person can build on the new land. Taking an occupied military building down sends its knights back to the castle and gives up the land that no other building holds. The bar and the play dump show the knights, swords, and shields in the castle. Three play scripts build each military type on the basic content set without an install.
