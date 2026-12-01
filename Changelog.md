@@ -170,3 +170,7 @@ The game view has three more build buttons: Guard hut, Watchtower, and Large cas
 ## M8 Mining and metal
 
 The game view has four mine buttons (Granite mine, Coal mine, Iron mine, Gold mine) and four more building buttons (Iron smelter, Gold smelter, Toolmaker, Weaponsmith). A mine goes on mountain ground and needs no digger. The Geologist button sends a geologist to a flag of yours. He puts a sign on the mountain nodes he tests, in the color of what lies in the ground, and the signs fade by themselves. A mine that receives food digs ore, coal, or granite out of the ground and carries it to its flag until the deposit is empty. The two smelters turn coal and ore into iron and gold. The toolmaker makes the tool that a waiting settler needs to take a job, and the weaponsmith makes the swords and shields that equip new knights. A Settings button shows a list of the player's 23 distribution settings with a "-" and a "+" button each. The basic content set draws and runs the whole chain without an install. Each rule follows the original program's code, and `docs/rules/` records them.
+
+## click-tile under a flag
+
+A play script's `click-tile <column> <row>` step clicks the tile it names, or fails the run. A tile whose drawn point lies in the click box of a flag on another tile fails with `tile <column>,<row> is under the flag at <column>,<row>`, because a click there picks the flag. A cropped `shot` of such a tile is still taken.
