@@ -174,3 +174,7 @@ The game view has four mine buttons (Granite mine, Coal mine, Iron mine, Gold mi
 ## click-tile under a flag
 
 A play script's `click-tile <column> <row>` step clicks the tile it names, or fails the run. A tile whose drawn point lies in the click box of a flag on another tile fails with `tile <column>,<row> is under the flag at <column>,<row>`, because a click there picks the flag. A cropped `shot` of such a tile is still taken.
+
+## Generic converter
+
+A content set can add a converter: a building type whose worker turns one or two input goods from its fill into one output good on its flag. The set states the goods and the stretches of the work as a recipe, and one job, the converter worker, plays every recipe. The original's buildings keep their own jobs. The basic set gains a charcoal burner that turns logs into coal. The game view's build panel gains a button for each added building type, and a play script can press it and name the type.
