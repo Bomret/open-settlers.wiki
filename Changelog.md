@@ -178,3 +178,11 @@ A play script's `click-tile <column> <row>` step clicks the tile it names, or fa
 ## Generic converter
 
 A content set can add a converter: a building type whose worker turns one or two input goods from its fill into one output good on its flag. The set states the goods and the stretches of the work as a recipe, and one job, the converter worker, plays every recipe. The original's buildings keep their own jobs. The basic set gains a charcoal burner that turns logs into coal. The game view's build panel gains a button for each added building type, and a play script can press it and name the type.
+
+## Military
+
+A second party's military buildings can be attacked and captured. The Attack button sends a chosen number of knights from your buildings
+against an enemy military building. They fight the defenders at its flag, and the last attacker takes a building left without defenders.
+A fight shows three figures of the knight. Military buildings ask the castle for gold up to the room of their type and keep it. A player's
+morale, which weighs in its knights' attacks, follows the share of the game's gold the player holds. The Settings list gains the military
+settings: the attackers, the occupation and the kept minimum of each line, and the castle's defenders. The Controls page describes the buttons.
