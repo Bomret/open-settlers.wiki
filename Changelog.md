@@ -186,3 +186,11 @@ against an enemy military building. They fight the defenders at its flag, and th
 A fight shows three figures of the knight. Military buildings ask the castle for gold up to the room of their type and keep it. A player's
 morale, which weighs in its knights' attacks, follows the share of the game's gold the player holds. The Settings list gains the military
 settings: the attackers, the occupation and the kept minimum of each line, and the castle's defenders. The Controls page describes the buttons.
+
+## Player economies
+
+Every player in a game, 0 to 3, has an economy of its own: a castle and storage, distribution settings, a settler supply, and a settler cap. A command applies for every player by the same rule, and a finished building's worker comes from the player's own castle. A game's players are fixed by its setup. A player with buildings and no castle stays a second party.
+
+- Layouts: the `castle`, `flags`, `roads`, and `buildings` entries take `"player"` (0 to 3, 0 by default), and `castle` takes a list of one castle per player. `layouts/two-players.jsonc` gives two players the same economy on mirrored ground, with the play scripts `play/two-players.play` and `play/basic-two-players.play`.
+- Map view: every player's castle is drawn. The panels and clicks stay player 0's.
+- A captured military building's flag goes to the capturing player.
