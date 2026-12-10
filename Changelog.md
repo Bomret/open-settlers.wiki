@@ -194,3 +194,7 @@ Every player in a game, 0 to 3, has an economy of its own: a castle and storage,
 - Layouts: the `castle`, `flags`, `roads`, and `buildings` entries take `"player"` (0 to 3, 0 by default), and `castle` takes a list of one castle per player. `layouts/two-players.jsonc` gives two players the same economy on mirrored ground, with the play scripts `play/two-players.play` and `play/basic-two-players.play`.
 - Map view: every player's castle is drawn. The panels and clicks stay player 0's.
 - A captured military building's flag goes to the capturing player.
+
+## The geologist at his flag
+
+In the game view, a geologist no longer disappears for about a second when he reaches his flag. His search at the flag takes the game view's extra turn every pass, as the castle's settler does, so it lasts at most one pass before he walks out to a node or heads home. He is not drawn during the search. The engine gives the extra turn to every searching geologist. The original gives it only to a geologist in view. A game without the view's extra turns runs as before.
