@@ -198,3 +198,12 @@ Every player in a game, 0 to 3, has an economy of its own: a castle and storage,
 ## The geologist at his flag
 
 In the game view, a geologist no longer disappears for about a second when he reaches his flag. His search at the flag takes the game view's extra turn every pass, as the castle's settler does, so it lasts at most one pass before he walks out to a node or heads home. He is not drawn during the search. The engine gives the extra turn to every searching geologist. The original gives it only to a geologist in view. A game without the view's extra turns runs as before.
+
+## A second party is not in the game
+
+A second party, a player with buildings and no castle, is not in the game, as in the original. It makes no settlers and
+takes no share of the settler table, so a player alone in the game beside a second party has the whole table as its
+settler cap. It takes no part in the morale share: in a game of one player and a second party, the player's share is
+that of a player alone in the game. A command for a second party changes nothing, and the game's digest leaves out its settings. A second
+party's military buildings still hold knights and gold, can be attacked, and can be captured. The rules are in
+`docs/rules/new-settlers.md`, `docs/rules/military-gold.md`, and `docs/rules/military-buildings.md`.
