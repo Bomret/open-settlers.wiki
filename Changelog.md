@@ -221,3 +221,10 @@ A layout can make player 1, 2, or 3 a computer player. Its castle entry takes `"
 ## Content folder
 
 A run opens its content set through one required flag, `--content <folder>`. A folder that holds `Siedler1.exe` opens as the History Edition install, and a folder that holds the content descriptor `content.json` opens as a content set in the content format, wherever the folder lies. The flags `--content-set`, `--game`, and `--graphics` are gone and exit with code 4, and the engine no longer reads `SIEDLER_DIR`. A folder that is no usable content exits with code 2 and names the reason. `docs/content-format.md` documents the format for modders.
+
+## The attack scan starts again
+
+Where a computer player's attack target holds a building that is no finished military building, such as a building site, the attack task clears that
+target and takes the next best target of the same goal. The original has a defect there: its scan reads on into the next goal's list, and can take the
+map's first words as a target and clear node (0,0)'s flag and height bytes. The engine does not copy the defect (ADR 0026) and writes no map byte. The
+rule and the defect are in `docs/rules/computer-attack.md`, "The target".
