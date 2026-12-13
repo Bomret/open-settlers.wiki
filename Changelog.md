@@ -217,3 +217,7 @@ A layout can make player 1, 2, or 3 a computer player. Its castle entry takes `"
 - The computer player works on both content sets. On the History Edition it attacks the castle, then the guard hut, and captures the hut. On the basic set it attacks the guard hut, which holds. `layouts/computer-opponent.jsonc` with `play/computer-opponent.play` and `play/basic-computer-opponent.play` show both.
 - Not yet ported: the free-site road mode of the road search, the storehouse's building review (the computer player places no storehouse), and one branch of the attack task that the engine stands in for.
 - The rules are in `docs/rules/computer-player.md` and the notes that follow it in `docs/rules/AGENTS.md`.
+
+## Content folder
+
+A run opens its content set through one required flag, `--content <folder>`. A folder that holds `Siedler1.exe` opens as the History Edition install, and a folder that holds the content descriptor `content.json` opens as a content set in the content format, wherever the folder lies. The flags `--content-set`, `--game`, and `--graphics` are gone and exit with code 4, and the engine no longer reads `SIEDLER_DIR`. A folder that is no usable content exits with code 2 and names the reason. `docs/content-format.md` documents the format for modders.
