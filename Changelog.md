@@ -207,3 +207,13 @@ settler cap. It takes no part in the morale share: in a game of one player and a
 that of a player alone in the game. A command for a second party changes nothing, and the game's digest leaves out its settings. A second
 party's military buildings still hold knights and gold, can be attacked, and can be captured. The rules are in
 `docs/rules/new-settlers.md`, `docs/rules/military-gold.md`, and `docs/rules/military-buildings.md`.
+
+## Computer opponent
+
+A layout can make player 1, 2, or 3 a computer player. Its castle entry takes `"computer": {"character": 1 to 11, "intelligence": 0 to 40}`. The computer player plays on its own: it builds an economy, grows its territory, and attacks player 0. It changes the game only through commands, as a person does.
+
+- The character picks how far the player expands, how strong its military level is, and which targets it attacks. The intelligence sets how often it takes a turn.
+- A game with a computer player runs 49 phases instead of 33. The game view's dump lists `phases` and a `computer-N` line for each computer player.
+- The computer player works on both content sets. On the History Edition it attacks the castle, then the guard hut, and captures the hut. On the basic set it attacks the guard hut, which holds. `layouts/computer-opponent.jsonc` with `play/computer-opponent.play` and `play/basic-computer-opponent.play` show both.
+- Not yet ported: the free-site road mode of the road search, the storehouse's building review (the computer player places no storehouse), and one branch of the attack task that the engine stands in for.
+- The rules are in `docs/rules/computer-player.md` and the notes that follow it in `docs/rules/AGENTS.md`.
