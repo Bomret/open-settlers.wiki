@@ -228,3 +228,12 @@ Where a computer player's attack target holds a building that is no finished mil
 target and takes the next best target of the same goal. The original has a defect there: its scan reads on into the next goal's list, and can take the
 map's first words as a target and clear node (0,0)'s flag and height bytes. The engine does not copy the defect (ADR 0026) and writes no map byte. The
 rule and the defect are in `docs/rules/computer-attack.md`, "The target".
+
+## Knights in an added military type
+
+A knight inside a military building takes a post by the building's type, as in the original. The guard hut gives its
+own post (state 0x46), and the watchtower gives its own (state 0x47). Every other military type gives the large
+castle's post (state 0x48), and a type that a content set adds is one of them. The post sets the limits of the
+knight's promotion draws. A knight takes the same post when it enters at the door, when a layout puts it inside, and
+when a second party's building is filled at the start. The rule is in `docs/rules/military-buildings.md`, "The
+knight's arrival".
