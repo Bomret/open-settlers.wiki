@@ -236,3 +236,18 @@ castle's post (state 0x48), and a type that a content set adds is one of them. T
 knight's promotion draws. A knight takes the same post when it enters at the door, when a layout puts it inside, and
 when a second party's building is filled at the start. The rule is in `docs/rules/military-buildings.md`, "The
 knight's arrival".
+
+## Storehouse
+
+A person can build a storehouse, a second kind of storage beside the castle. Once it stands and its keeper has walked in, it holds goods and settlers as the castle does.
+
+- Goods with no request go to the nearest storage, a building site is served from a storage that holds the goods, a settler whose work ends walks home to a storage, and a new worker or knight comes from one. New settlers spread over the castle and the storehouses.
+- A click on your storage opens its panel, which lists the stock and sets a switch for goods and one for settlers to accept, refuse, or empty out.
+- The game view's stock bar sums your storages.
+- A storehouse that is taken down or burns loses its stock.
+- A castle can be attacked. A castle left without defenders burns down, and its owner plays on with its storehouses.
+- The computer opponent builds storehouses.
+- A content set in the content format states an `attack` for its castle where an attack is to capture it.
+- `layouts/storehouse-game.jsonc` with `play/storehouse-game.play` and `play/basic-storehouse-game.play` show a storehouse on both content sets.
+- Not yet ported: a storage that hands goods out lays them on its flag at once, with no settler carrying them out, and the engine has no panel for the order in which goods leave.
+- The rules are in `docs/rules/storehouse.md`.
