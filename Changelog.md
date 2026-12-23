@@ -89,12 +89,11 @@ A new layout file can place each building, and the play run `play/food-chain.pla
 
 ## Settler supply
 
-The castle gains new settlers over time, as in the original. From the castle's placement on, the game view's castle makes one settler without a job for each period that passes, and now and then a knight, where the castle holds a sword and a shield. The settler rate sets the period: 375 ticks (3000 clock units) at rate 0, 125 ticks (1000 clock units) at rate 40. A road or a building that found no settler without a job takes the next new one.
+A player gains new settlers over time, as in the original. From the castle's placement on, one settler without a job appears in one of the player's storages for each period that passes. Now and then the new settler is a knight, where that storage holds a sword and a shield. The settler rate sets the period: 375 ticks (3000 clock units) at rate 0, 125 ticks (1000 clock units) at rate 40. A road or a building that found no settler without a job takes the next new one.
 
 - The rate is the one the original's free-game screen opens with for the seed. A layout takes the rate of its own seed.
 - The launch option `--rate <0..40>` sets the rate of the game view, under the same rules as `--stock`.
 - The settler table holds 500, 1000, or 2000 settlers by map size, less one, and the supply makes none beyond it.
-- Not in the engine yet: several players' share of the settlers by their land, and storages other than the castle.
 
 ## Territory border posts
 
