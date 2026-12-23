@@ -215,7 +215,7 @@ A layout can make player 1, 2, or 3 a computer player. Its castle entry takes `"
 - The character picks how far the player expands, how strong its military level is, and which targets it attacks. The intelligence sets how often it takes a turn.
 - A game with a computer player runs 49 phases instead of 33. The game view's dump lists `phases` and a `computer-N` line for each computer player.
 - The computer player works on both content sets. On the History Edition it attacks the castle, then the guard hut, and captures the hut. On the basic set it attacks the guard hut, which holds. `layouts/computer-opponent.jsonc` with `play/computer-opponent.play` and `play/basic-computer-opponent.play` show both.
-- Not yet ported: the free-site road mode of the road search, the storehouse's building review (the computer player places no storehouse), and one branch of the attack task that the engine stands in for.
+- Not yet ported: the free-site road mode of the road search, and one branch of the attack task that the engine stands in for.
 - The rules are in `docs/rules/computer-player.md` and the notes that follow it in `docs/rules/AGENTS.md`.
 
 ## Content folder
