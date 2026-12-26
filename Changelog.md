@@ -249,7 +249,7 @@ A person can build a storehouse, a second kind of storage beside the castle. Onc
 - The computer opponent builds storehouses.
 - A content set in the content format states an `attack` for its castle where an attack is to capture it.
 - `layouts/storehouse-game.jsonc` with `play/storehouse-game.play` and `play/basic-storehouse-game.play` show a storehouse on both content sets.
-- Not yet ported: a storage that hands goods out lays them on its flag at once, with no settler carrying them out, and the engine has no panel for the order in which goods leave.
+- Not yet ported: the panel for the order in which goods leave a storage.
 - The rules are in `docs/rules/storehouse.md`.
 
 ## Storage carry-out
