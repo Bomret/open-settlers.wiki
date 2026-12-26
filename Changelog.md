@@ -251,3 +251,13 @@ A person can build a storehouse, a second kind of storage beside the castle. Onc
 - `layouts/storehouse-game.jsonc` with `play/storehouse-game.play` and `play/basic-storehouse-game.play` show a storehouse on both content sets.
 - Not yet ported: a storage that hands goods out lays them on its flag at once, with no settler carrying them out, and the engine has no panel for the order in which goods leave.
 - The rules are in `docs/rules/storehouse.md`.
+
+## Storage carry-out
+
+The keeper of a castle or a storehouse carries each handed-out good out of the door, lays it on the flag, and walks back in, as in the original.
+
+- A storage holds up to two goods that wait for its keeper. While both places are taken, it hands out nothing more.
+- The keeper waits inside while a settler leaves the storage, and at the door while the flag is full.
+- A castle under construction and a storehouse without its keeper keep those goods until a keeper can carry them.
+- The game view shows the keeper with the good on both content sets. A good reaches its site only after the keeper has carried it out.
+- The rules are in `docs/rules/storehouse.md`.
